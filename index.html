@@ -35,6 +35,73 @@
 
     <!-- Main CSS File -->
     <link href="assets/css/main.css" rel="stylesheet" />
+
+    <style>
+      /* School Logo */
+.header .logo img {
+  max-height: 65px;
+  width: auto;
+  transition: all .3s ease;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .header .logo img {
+    max-height: 55px;
+  }
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .header .logo img {
+    max-height: 48px;
+  }
+}
+      @media (max-width: 1199px) {
+        /* Make the nav container full width */
+        .navmenu {
+          position: static !important;
+        }
+
+        /* Position the menu below the header */
+        .navmenu ul {
+          display: none;
+          position: fixed !important;
+          top: 75px !important;
+          left: 15px !important;
+          right: 15px !important;
+          width: calc(100% - 30px) !important;
+
+          margin: 0 !important;
+          padding: 15px 0 !important;
+
+          background: #106053 !important;
+          border-radius: 12px;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+
+          z-index: 10000 !important;
+        }
+
+        .mobile-nav-active .navmenu > ul {
+          display: block !important;
+        }
+
+        .navmenu li {
+          width: 100%;
+        }
+
+        .navmenu a {
+          display: block !important;
+          padding: 14px 25px !important;
+          color: #fff !important;
+        }
+
+        .navmenu a:hover,
+        .navmenu .active {
+          color: #8dc642 !important;
+        }
+      }
+    </style>
   </head>
 
   <body class="index-page">
@@ -72,7 +139,7 @@
         >
           <div class="row justify-content-center">
             <div class="col-lg-8">
-              <h2>Welcome to Clarke Junior School</h2>
+              <h2>Welcome to Clarke Junior School & Clarke Senior School Website</h2>
               <p>
                 Our official website is currently undergoing exciting
                 improvements to serve you better. While we prepare a richer
@@ -340,7 +407,7 @@
           <!-- You can delete the links only if you've purchased the pro version. -->
           <!-- Licensing information: https://bootstrapmade.com/license/ -->
           <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-          <a href="https://bootstrapmade.com/"
+          <a href=""
             >Designed for Clarke Junior School</a
           >
         </div>
@@ -357,6 +424,16 @@
 
     <!-- Preloader -->
     <div id="preloader"></div>
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/256781906603?text=Hello%20Clarke%20Junior%20School,%20I%20would%20like%20to%20inquire%20about%20admissions."
+      class="whatsapp-float"
+      target="_blank"
+      aria-label="Chat with Clarke Junior School on WhatsApp"
+    >
+      <i class="bi bi-whatsapp"></i>
+      <span>Chat With Us</span>
+    </a>
 
     <!-- Vendor JS Files -->
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>

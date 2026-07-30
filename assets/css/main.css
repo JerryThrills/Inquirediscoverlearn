@@ -362,21 +362,21 @@ h6 {
   }
 
   .navmenu ul {
-    display: none;
-    list-style: none;
-    position: absolute;
-    inset: 60px 20px 20px 20px;
-    padding: 10px 0;
-    margin: 0;
-    border-radius: 6px;
-    background-color: var(--nav-mobile-background-color);
-    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-    box-shadow: none;
-    overflow-y: auto;
-    transition: 0.3s;
-    z-index: 9998;
-  }
-
+  display: none;
+  list-style: none;
+  position: absolute;
+  top: 85px;      /* Below the header */
+  left: 15px;
+  right: 15px;
+  padding: 15px 0;
+  margin: 0;
+  border-radius: 12px;
+  background: #106053;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  overflow: hidden;
+  transition: .3s;
+  z-index: 10000;
+}
   .navmenu a,
   .navmenu a:focus {
     color: var(--nav-dropdown-color);
@@ -946,3 +946,108 @@ section,
 .contact .php-email-form button[type="submit"]:hover {
   background: color-mix(in srgb, var(--accent-color), transparent 20%);
 }
+/*--------------------------------------------------------------
+# Floating WhatsApp Button
+--------------------------------------------------------------*/
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  left: 25px; /* Changed from right to left */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #106053;
+  color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(16, 96, 83, 0.35);
+  z-index: 9999;
+  transition: all 0.35s ease;
+  animation: whatsappPulse 2s infinite;
+}
+
+.whatsapp-float i {
+  font-size: 28px;
+  color: #8dc642;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float span {
+  white-space: nowrap;
+}
+
+.whatsapp-float:hover {
+  background: #8dc642;
+  color: #106053;
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(141, 198, 66, 0.45);
+}
+
+.whatsapp-float:hover i {
+  color: #106053;
+  transform: rotate(-12deg) scale(1.2);
+}
+
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(141, 198, 66, 0.45);
+  }
+
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 18px rgba(141, 198, 66, 0);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(141, 198, 66, 0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .whatsapp-float {
+    bottom: 18px;
+    left: 18px;   /* Changed from right to left */
+    right: auto;
+    padding: 13px 16px;
+  }
+
+  .whatsapp-float span {
+    display: none;
+  }
+
+  .whatsapp-float i {
+    font-size: 30px;
+  }
+
+}
+/* .whatsapp-float::before {
+  content: "Admissions Open";
+  position: absolute;
+  bottom: 70px;
+  left: 0;
+  background: #8dc642;
+  color: #106053;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: floatBadge 2s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+} */
